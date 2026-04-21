@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        body {
+            background-color: #0a0a0a; /* Dark Screen */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* The Spotlight Effect */
+        .stage {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #000 70%);
+        }
+
+        /* Floating Lyrics */
+        .lyrics {
+            position: absolute;
+            top: 20%;
+            width: 100%;
+            text-align: center;
+            color: #f1c40f; /* Yellowish like the movie theme */
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #f1c40f; }
+            to { text-shadow: 0 0 30px #e67e22; }
+        }
+
+        /* Silhouette Couple Placeholder */
+        .couple {
+            position: absolute;
+            bottom: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 300px;
+            background: url('https://via.placeholder.com/200x300/000000/FFFFFF?text=Couple+Silhouette') no-repeat center;
+            filter: brightness(0) invert(0); /* Keeps it a black silhouette */
+            animation: dance 3s infinite ease-in-out;
+        }
+
+        /* Dancing Animation */
+        @keyframes dance {
+            0%, 100% { transform: translateX(-50%) rotate(-5deg); }
+            50% { transform: translateX(-50%) rotate(5deg) scale(1.05); }
+        }
+
+        /* Raindrop effect to match the song's "Param Pampa" vibe */
+        .rain {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.1);
+            animation: fall 1s linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="stage">
+    <div class="lyrics">Zoobi Doobi Zoobi Doobi...</div>
+    
+    <div class="couple"></div>
+    
+    <div id="rain-container"></div>
+</div>
+
+<script>
+    // Simple script to generate background "rain"
+    const container = document.getElementById('rain-container');
+    for(let i=0; i<50; i++) {
+        const drop = document.createElement('div');
+        drop.className = 'rain';
+        drop.style.left = Math.random() * 100 + 'vw';
+        drop.style.animationDuration = (Math.random() * 0.5 + 0.5) + 's';
+        drop.innerText = '|';
+        container.appendChild(drop);
+    }
+</script>
+
+</body>
+</html>
